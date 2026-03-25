@@ -1,0 +1,82 @@
+<Window x:Class="CSharpSpeedRush.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CSharpSpeedRush.Converters"
+        Title="C# Speed Rush" Height="450" Width="600" WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <local:ProgressConverter x:Key="ProgressConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Car Selection -->
+        <GroupBox Grid.Row="0" Header="Car Selection" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <ComboBox x:Name="CarComboBox" Width="200" Margin="0,0,10,0" SelectionChanged="CarComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Sports Car" Tag="Sports"/>
+                    <ComboBoxItem Content="Eco Car" Tag="Eco"/>
+                    <ComboBoxItem Content="Balanced Car" Tag="Balanced"/>
+                </ComboBox>
+                <Button x:Name="StartRaceButton" Content="Start Race" Width="100" Click="StartRaceButton_Click" IsEnabled="False"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Race Info -->
+        <GroupBox Grid.Row="1" Header="Race Status" Margin="0,0,0,10" Padding="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Current Lap -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Current Lap:" VerticalAlignment="Center" Margin="5"/>
+                <Label x:Name="LapLabel" Grid.Row="0" Grid.Column="1" Content="0/5" VerticalAlignment="Center" Margin="5"/>
+
+                <!-- Lap Progress -->
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Lap Progress:" VerticalAlignment="Center" Margin="5"/>
+                <ProgressBar x:Name="LapProgressBar" Grid.Row="1" Grid.Column="1" Height="20" Margin="5" Minimum="0" Maximum="1" Value="0"/>
+
+                <!-- Fuel Level -->
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Fuel Level:" VerticalAlignment="Center" Margin="5"/>
+                <ProgressBar x:Name="FuelProgressBar" Grid.Row="2" Grid.Column="1" Height="20" Margin="5" Minimum="0" Maximum="1" Value="0"/>
+
+                <!-- Time Remaining -->
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Time Left:" VerticalAlignment="Center" Margin="5"/>
+                <ProgressBar x:Name="TimeProgressBar" Grid.Row="3" Grid.Column="1" Height="20" Margin="5" Minimum="0" Maximum="1" Value="0"/>
+
+                <!-- Current Speed -->
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Speed:" VerticalAlignment="Center" Margin="5"/>
+                <Label x:Name="SpeedLabel" Grid.Row="4" Grid.Column="1" Content="0 km/h" VerticalAlignment="Center" Margin="5"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Game Actions -->
+        <GroupBox Grid.Row="2" Header="Actions" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="SpeedUpButton" Content="Speed Up" Width="100" Margin="5" Click="SpeedUpButton_Click" IsEnabled="False"/>
+                <Button x:Name="MaintainSpeedButton" Content="Maintain" Width="100" Margin="5" Click="MaintainSpeedButton_Click" IsEnabled="False"/>
+                <Button x:Name="PitStopButton" Content="Pit Stop" Width="100" Margin="5" Click="PitStopButton_Click" IsEnabled="False"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Status Message -->
+        <Border Grid.Row="3" Background="LightGray" CornerRadius="5" Padding="5">
+            <Label x:Name="StatusLabel" Content="Select a car to start racing!" HorizontalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>
